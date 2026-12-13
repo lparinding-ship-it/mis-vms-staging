@@ -13,10 +13,132 @@
     <meta name="description" content="MIS VMS — monitoring penugasan dan kunjungan petugas lapangan" />
     <link rel="icon" type="image/svg+xml" href="./mis-vms.svg" />
     <title>MIS VMS | Command Center</title>
-    <script type="module" crossorigin src="./assets/index-CzWgKvXR.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CHoszuUN.css">
+    <script type="module">(function startEntry(applePage, modulePath, cssPath) {
+  const ua = navigator.userAgent || '';
+  const apple = /\b(iPhone|iPod|iPad)\b/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /\bAndroid\b/i.test(ua) || navigator.userAgentData?.platform === 'Android';
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const query = new URLSearchParams(location.search);
+  const callback = /^#(?:vms-login|access_token|id_token|code|error)=/.test(location.hash) ||
+    ['code','state','error','id_token'].some(key => query.has(key));
+  const home = new URL(applePage ? '../' : './', location.href);
+  const web = query.get('web') === '1' || callback;
+  const root = document.getElementById('root');
+  const template = document.getElementById('installation');
+  if (!applePage && apple && !callback) {
+    // Preserve the scope and identity of the already installed iPhone web app.
+    location.replace(new URL(web || standalone ? 'iphone/' : 'iphone/?pasang=1', home).href);
+    return;
+  }
+  const showGuide = !web && !standalone && (applePage
+    ? apple && query.get('pasang') === '1'
+    : android && !apple);
+  if (!showGuide) {
+    template.remove();
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = cssPath;
+    document.head.append(css);
+    import(modulePath).catch(() => {
+      if (!root.childElementCount) {
+        const retry = document.createElement('a');
+        retry.href = './?web=1';
+        retry.textContent = 'Dasbor belum termuat. Ketuk untuk mencoba lagi.';
+        root.append(retry);
+      }
+    });
+    return;
+  }
+  root.append(template.content);
+  template.remove();
+  const device = /iPad/i.test(ua) || navigator.platform === 'MacIntel' ? 'iPad' : 'iPhone';
+  document.title = applePage ? 'Pasang MIS VMS di ' + device : 'Unduh MIS VMS untuk Android';
+  if (!applePage) return;
+  document.getElementById('apple-device').textContent = device;
+  const embedded = /\b(WhatsApp|Instagram|FBAN|FBAV|GSA|Line)\b/i.test(ua) ||
+    !/\b(Safari|CriOS|FxiOS|EdgiOS|OPiOS)\//i.test(ua);
+  if (embedded || /\b(CriOS|FxiOS|EdgiOS|OPiOS)\//i.test(ua)) {
+    document.getElementById('safari').hidden = true;
+    document.getElementById('external').hidden = false;
+    document.getElementById('apple-web').hidden = embedded;
+    const address = document.getElementById('address');
+    address.value = home.href;
+    const copy = document.getElementById('copy');
+    copy.onclick = async () => {
+      const feedback = document.getElementById('feedback');
+      try {
+        await navigator.clipboard.writeText(home.href);
+        feedback.textContent = 'Tautan disalin. Tempel di bilah alamat Safari.';
+      } catch {
+        address.focus();
+        address.select();
+        feedback.textContent = 'Tekan lama tautan di atas, lalu pilih Salin.';
+      }
+    };
+  }
+  const scope = new URL('./', location.href);
+  if (scope.pathname === '/mis-vms-staging/uji/iphone/' && window.isSecureContext && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register(new URL('sw.js', scope), {scope:scope.href, updateViaCache:'none'}).catch(() => {});
+  }
+})(true,"./assets/index-CzWgKvXR.js","./assets/index-CHoszuUN.css");</script>
+
   </head>
   <body>
     <div id="root"></div>
+  <template id="installation">
+      <style>[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:#eef4fb;color:#10294b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#root{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px 16px}
+main{width:min(100%,430px);min-width:0;background:#fff;border-radius:24px;box-shadow:0 16px 55px #0a316019;border:1px solid #d9e3f1;overflow:hidden}
+header{padding:21px 23px;display:flex;align-items:center;gap:12px;color:white;background:#10243c}
+header img{width:47px;border:1px solid #ffffff30;border-radius:14px}
+header b{display:block;font-size:19px;line-height:1.2}
+header small{font-size:12px;letter-spacing:.35px;color:#c7d9f7}
+header span{margin-left:auto;background:#fff4db;color:#804408;border-radius:7px;font-size:12px;font-weight:650;padding:5px 9px}
+section{padding:25px 24px 23px}
+h1{font-size:clamp(23px,6vw,28px);letter-spacing:-.7px;line-height:1.21;margin:0 0 10px}
+p{color:#485e78;font-size:15px;margin:0 0 20px}
+ol{list-style:none;counter-reset:step;padding:0;display:grid;gap:14px;margin:22px 0 26px}
+li{counter-increment:step;padding-left:40px;position:relative;font-size:15px;min-height:28px;line-height:1.55}
+li:before{content:counter(step);position:absolute;left:0;top:-2px;width:28px;line-height:28px;text-align:center;font-weight:700;border-radius:50%;background:#e9f1ff;color:#184fbb}
+a,button{display:flex;gap:9px;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 12px;background:#1d55d8;color:white;font:inherit;font-weight:650;border:1px solid transparent;border-radius:12px;cursor:pointer;text-decoration:none}
+a:active,button:active{filter:brightness(.92)}
+a.secondary{margin-top:12px;color:#13448f;border-color:#c8d6eb;background:white}
+a:focus-visible,button:focus-visible{outline:3px solid #0c9589;outline-offset:2px}
+.note{display:flex;align-items:flex-start;gap:10px;background:#eff6ff;border:1px solid #dce9fb;border-radius:12px;padding:13px 14px;margin:20px 0;color:#294768;font-size:14px}
+svg{flex:none;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+li svg{vertical-align:text-bottom;color:#145ad0}
+.meta{text-align:center;font-size:13px;margin:9px auto 19px}
+input{width:100%;border:1px solid #c5d5e8;padding:12px 8px;font:inherit;border-radius:9px;margin-bottom:10px}
+#feedback{margin:10px 0 0;font-size:14px}
+@media(max-width:355px){section,header{padding:18px}header{gap:8px}header span{padding:4px 6px}header img{width:40px}}
+</style>
+      <main>
+        <header><img src="./mis-vms.svg" alt=""><div><b>MIS VMS</b><small>BPR MODEX</small></div><span>Uji terbatas</span></header>
+        <section><h1>Pasang MIS VMS di <span id="apple-device">iPhone</span></h1>
+<div id="safari">
+  <p>Tambahkan ikon MIS VMS Uji dari Safari untuk membuka aplikasi dari Layar Utama.</p>
+  <ol>
+    <li>Ketuk <strong>Bagikan</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg> di Safari. Jika perlu, buka menu halaman terlebih dahulu.</li>
+    <li>Pilih <strong>Tambahkan ke Layar Utama</strong>.</li>
+    <li>Aktifkan <strong>Buka sebagai App Web</strong> jika tersedia, lalu ketuk <strong>Tambah</strong>.</li>
+  </ol>
+  <p>Buka ikon MIS VMS Uji dan masuk dengan akun Google yang terdaftar.</p>
+</div>
+<div id="external" hidden>
+  <p>Untuk memasang aplikasi, salin tautan ini dan buka di <strong>Safari</strong>.</p>
+  <input id="address" aria-label="Tautan MIS VMS" readonly>
+  <button type="button" id="copy">Salin tautan MIS VMS</button>
+  <p id="feedback" role="status"></p>
+</div>
+<div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.1"/></svg>
+<span>Agar GPS web terus merekam saat bertugas, biarkan MIS VMS terbuka dan layar menyala.</span></div>
+<a href="./" id="apple-web">Buka MIS VMS di web</a>
+</section>
+      </main>
+    </template>
+    <noscript>Aktifkan JavaScript untuk menggunakan MIS VMS.</noscript>
   </body>
 </html>

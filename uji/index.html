@@ -81,7 +81,17 @@
   if (scope.pathname === '/mis-vms-staging/uji/iphone/' && window.isSecureContext && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register(new URL('sw.js', scope), {scope:scope.href, updateViaCache:'none'}).catch(() => {});
   }
-})(false,"./assets/index-DUuXGkGs.js","./assets/index-CBnoOdVA.css");</script>
+})(false,"./assets/index-DUuXGkGs.js","./assets/index-CBnoOdVA.css");
+(function requestAndroidUpdate() {
+  if (location.search !== '?perbarui=apk' || location.hash || window.self !== window.top) return;
+  const link = document.getElementById('apk');
+  if (!link) return;
+  const embedded = /\b(wv|WhatsApp|Instagram|FBAN|FBAV|GSA|Line|TikTok)\b/i.test(navigator.userAgent);
+  link.previousElementSibling.textContent = embedded
+    ? 'Buka tautan ini di Chrome untuk mengunduh pembaruan MIS VMS.'
+    : 'Jika unduhan tidak dimulai otomatis, ketuk Unduh APK Android.';
+  if (!embedded && document.visibilityState === 'visible') link.click();
+})();</script>
 
   </head>
   <body>
